@@ -102,6 +102,22 @@ const phraseBank = {
  German: [["How are you?","Wie geht es dir?"],["What is your name?","Wie heißt du?"],["My name is...","Ich heiße..."],["Where is the bathroom?","Wo ist die Toilette?"],["I don't understand","Ich verstehe nicht"],["Can you help me?","Kannst du mir helfen?"],["I love you","Ich liebe dich"],["Good night","Gute Nacht"],["See you tomorrow","Bis morgen"],["How much does it cost?","Wie viel kostet das?"]],
  Japanese: [["How are you?","元気ですか？"],["What is your name?","お名前は何ですか？"],["My name is...","私の名前は…です"],["Where is the bathroom?","トイレはどこですか？"],["I don't understand","わかりません"],["Can you help me?","手伝ってくれますか？"],["I love you","愛しています"],["Good night","おやすみなさい"],["See you tomorrow","また明日"],["How much does it cost?","いくらですか？"]]
 };
+// Easy pronunciation guides written with familiar English letters. These are learner-friendly approximations.
+const pronunciationGuides = {
+ French: {
+  "Comment ça va ?":"koh-mahn sah vah",
+  "Comment tu t'appelles ?":"koh-mahn ty tah-pell",
+  "Je m'appelle...":"zhuh mah-pell",
+  "Où sont les toilettes ?":"oo sohn lay twah-let",
+  "Je ne comprends pas":"zhuh nuh kohm-prahn pah",
+  "Pouvez-vous m'aider ?":"poo-vay voo meh-day",
+  "Je t'aime":"zhuh tem",
+  "Bonne nuit":"bun nwee",
+  "À demain":"ah duh-man",
+  "Combien ça coûte ?":"kohm-byen sah koot"
+ }
+};
+
 const phrases = {
  Spanish:["Yo como una manzana.","Por favor, agua.","¿Cómo estás?"],
  French:["Je mange une pomme.","De l'eau, s'il vous plaît.","Comment allez-vous ?"],
@@ -156,7 +172,8 @@ function searchTranslations(){
    const match = phraseBank[language].find(([english, translated]) => english.toLocaleLowerCase() === query || translated.toLocaleLowerCase() === query);
    if (match) {
      const [english, translated] = match;
-     grid.innerHTML = `<article class="translation-result"><span class="category-tag">PHRASE TRANSLATION · ${language.toUpperCase()}</span><h3>${translated}</h3><p>${english}</p><button class="listen-translation">🔊 Listen to translation</button></article>`;
+     const pronunciation = pronunciationGuides[language]?.[translated] || "Use the speaker button to hear the pronunciation.";
+     grid.innerHTML = `<article class="translation-result"><span class="category-tag">PHRASE TRANSLATION · ${language.toUpperCase()}</span><h3>${translated}</h3><p class="pronunciation-guide"><strong>Pronunciation (English letters):</strong> ${pronunciation}</p><p>${english}</p><button class="listen-translation">🔊 Listen to translation</button></article>`;
      grid.querySelector(".listen-translation").onclick=()=>speak(translated);
      return;
    }

@@ -22,3 +22,16 @@
 .translation-result button{margin-top:12px;border:0;border-radius:9px;background:var(--purple);color:#fff;padding:11px 15px;font:700 11px 'DM Sans';cursor:pointer;}
 .reveal-btn:disabled{opacity:.7;cursor:default;}
 @media(max-width:520px){.search-row{flex-wrap:wrap;}.search-row input{flex-basis:100%;}.mic-btn,.clear-btn{flex:1;}}
+
+
+/* Easy-to-read pronunciation line shown with phrase translations */
+.pronunciation-guide {
+  margin: 12px 0;
+  padding: 10px 12px;
+  border-radius: 10px;
+  background: #f1efff;
+  color: #51458b;
+  font-size: 0.95rem;
+  line-height: 1.5;
+}
+.pronunciation-guide strong { color: #40346f; }
