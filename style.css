@@ -1,0 +1,114 @@
+* {
+  box-sizing: border-box;
+}
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background: #f4f3ff;
+  color: #292844;
+}
+.container {
+  width: 90%;
+  max-width: 900px;
+  margin: 25px auto;
+}
+header {
+  text-align: center;
+  background: #625fe8;
+  color: white;
+  padding: 25px;
+  border-radius: 15px;
+}
+header h1 { margin: 0 0 8px; }
+.settings {
+  display: flex;
+  gap: 20px;
+  background: white;
+  padding: 18px;
+  margin-top: 18px;
+  border-radius: 12px;
+}
+.settings div { flex: 1; }
+label { display: block; margin-bottom: 7px; font-weight: bold; }
+select {
+  width: 100%;
+  padding: 10px;
+  border: 1px solid #ccc;
+  border-radius: 7px;
+  background: white;
+}
+nav {
+  display: flex;
+  gap: 10px;
+  margin: 18px 0;
+  flex-wrap: wrap;
+}
+button {
+  border: 0;
+  border-radius: 7px;
+  padding: 11px 16px;
+  background: #e6e4ff;
+  color: #504bd0;
+  cursor: pointer;
+  font-weight: bold;
+}
+button:hover { background: #d5d2ff; }
+main {
+  background: white;
+  padding: 25px;
+  border-radius: 12px;
+  min-height: 300px;
+}
+.hidden { display: none; }
+.home-box, .lesson, .word-card {
+  background: #f7f6ff;
+  border: 1px solid #e5e3ff;
+  border-radius: 10px;
+  padding: 17px;
+  margin: 14px 0;
+}
+.main-button {
+  background: #625fe8;
+  color: white;
+  margin-top: 10px;
+}
+.stats {
+  display: flex;
+  gap: 15px;
+  margin-top: 18px;
+}
+.stats div {
+  flex: 1;
+  background: #fff7e9;
+  text-align: center;
+  padding: 10px;
+  border-radius: 10px;
+}
+.stats h2 { color: #625fe8; }
+.word-list {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 12px;
+  margin-top: 15px;
+}
+.word-card h3 { margin: 5px 0; }
+.word-card p { margin: 7px 0; }
+.word-card button { margin: 5px 5px 0 0; }
+footer {
+  text-align: center;
+  color: #888;
+  padding: 22px;
+  font-size: 13px;
+}
+#quizBox {
+  background: #f7f6ff;
+  border-radius: 10px;
+  padding: 20px;
+  margin-top: 15px;
+}
+#quizBox button { margin: 6px; }
+@media (max-width: 600px) {
+  .settings, .stats { flex-direction: column; }
+  .word-list { grid-template-columns: 1fr; }
+  main { padding: 17px; }
+}

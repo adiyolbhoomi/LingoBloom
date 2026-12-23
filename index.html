@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>LingoBloom - Language Learning</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>🌸 LingoBloom</h1>
+      <p>Learn a new language every day!</p>
+    </header>
+
+    <section class="settings">
+      <div>
+        <label>My language</label>
+        <select id="nativeLanguage">
+          <option value="Gujarati">Gujarati</option>
+          <option value="Hindi">Hindi</option>
+          <option value="English">English</option>
+          <option value="Spanish">Spanish</option>
+          <option value="French">French</option>
+          <option value="German">German</option>
+          <option value="Japanese">Japanese</option>
+        </select>
+      </div>
+      <div>
+        <label>I want to learn</label>
+        <select id="learnLanguage">
+          <option value="English">English</option>
+          <option value="Gujarati">Gujarati</option>
+          <option value="Hindi">Hindi</option>
+          <option value="Spanish">Spanish</option>
+          <option value="French">French</option>
+          <option value="German">German</option>
+          <option value="Japanese">Japanese</option>
+        </select>
+      </div>
+    </section>
+
+    <nav>
+      <button onclick="showPage('home')">Home</button>
+      <button onclick="showPage('vocabulary')">Vocabulary</button>
+      <button onclick="showPage('grammar')">Grammar</button>
+      <button onclick="showPage('quiz')">Quiz</button>
+    </nav>
+
+    <main>
+      <section id="home" class="page">
+        <h2>Welcome to your learning space!</h2>
+        <p>Choose your languages above and start learning useful words.</p>
+        <div class="home-box">
+          <h3>📚 Daily learning</h3>
+          <p>Learn words, listen to pronunciation and test your knowledge.</p>
+          <button class="main-button" onclick="showPage('vocabulary')">Start Learning</button>
+        </div>
+        <div class="stats">
+          <div><h2 id="learnedCount">0</h2><p>Words learned</p></div>
+          <div><h2 id="scoreCount">0</h2><p>Correct quiz answers</p></div>
+        </div>
+      </section>
+
+      <section id="vocabulary" class="page hidden">
+        <h2>📖 Vocabulary</h2>
+        <p>Choose a category and learn new words.</p>
+        <label>Category</label>
+        <select id="category">
+          <option value="All">All categories</option>
+          <option value="Greetings">Greetings</option>
+          <option value="Food">Food</option>
+          <option value="Travel">Travel</option>
+          <option value="Basics">Basics</option>
+        </select>
+        <div id="wordList" class="word-list"></div>
+      </section>
+
+      <section id="grammar" class="page hidden">
+        <h2>✏️ Basic Grammar</h2>
+        <div class="lesson">
+          <h3>1. Simple sentence</h3>
+          <p>A simple sentence has a subject and a verb. It tells us something.</p>
+          <b>Example in English:</b>
+          <p>I eat an apple.</p>
+        </div>
+        <div class="lesson">
+          <h3>2. Asking a question</h3>
+          <p>Use question words to ask for information.</p>
+          <b>Examples:</b>
+          <p>What is your name?</p>
+          <p>Where are you going?</p>
+        </div>
+        <div class="lesson">
+          <h3>3. Polite words</h3>
+          <p>Please, Thank you, Sorry and Excuse me are polite expressions.</p>
+        </div>
+      </section>
+
+      <section id="quiz" class="page hidden">
+        <h2>🧠 Practice Quiz</h2>
+        <p>Choose the correct meaning of the word.</p>
+        <div id="quizBox">
+          <button class="main-button" onclick="startQuiz()">Start Quiz</button>
+        </div>
+      </section>
+    </main>
+    <footer>Made with ❤️ | LingoBloom Language Learning App</footer>
+  </div>
+  <script src="script.js"></script>
+</body>
+</html>
