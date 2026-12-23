@@ -165,20 +165,60 @@ function renderWords(){
  grid.querySelectorAll(".reveal-btn").forEach(btn=>btn.onclick=()=>{const word=decodeURIComponent(btn.dataset.word);if(!progress.learned.includes(language+":"+word)){progress.learned.push(language+":"+word);save();}btn.textContent="✓ Learned";btn.disabled=true;showToast("Great work! Word saved.");});
  grid.querySelectorAll(".speak-btn").forEach(btn=>btn.onclick=()=>speak(decodeURIComponent(btn.dataset.say)));
 }
-function searchTranslations(){
- const query = $("#word-search").value.trim().toLocaleLowerCase();
- const grid = $("#word-grid");
- if (query) {
-   const match = phraseBank[language].find(([english, translated]) => english.toLocaleLowerCase() === query || translated.toLocaleLowerCase() === query);
-   if (match) {
-     const [english, translated] = match;
-     const pronunciation = pronunciationGuides[language]?.[translated] || "Use the speaker button to hear the pronunciation.";
-     grid.innerHTML = `<article class="translation-result"><span class="category-tag">PHRASE TRANSLATION · ${language.toUpperCase()}</span><h3>${translated}</h3><p class="pronunciation-guide"><strong>Pronunciation (English letters):</strong> ${pronunciation}</p><p>${english}</p><button class="listen-translation">🔊 Listen to translation</button></article>`;
-     grid.querySelector(".listen-translation").onclick=()=>speak(translated);
-     return;
-   }
+let translationRequestId = 0;
+let searchTimer = null;
+function escapeHTML(value){return String(value).replace(/[&<>"']/g, ch => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));}
+function makePronunciation(text, lang){
+ const known = pronunciationGuides[lang]?.[text];
+ if (known) return known;
+ // Friendly, approximate English-letter reading for searched translations.
+ if (lang === "French") {
+   return text.toLowerCase()
+    .replace(/eau/g,"oh").replace(/oi/g,"wah").replace(/ou/g,"oo")
+    .replace(/ai|ei/g,"eh").replace(/au/g,"oh").replace(/ch/g,"sh")
+    .replace(/gn/g,"ny").replace(/j/g,"zh").replace(/ç/g,"s")
+    .replace(/qu/g,"k").replace(/ph/g,"f").replace(/tion\b/g,"syon")
+    .replace(/([bcdfghjklmnpqrstvwxz])s?\b/g,"$1");
  }
- renderWords();
+ if (lang === "Spanish") return text.toLowerCase().replace(/ll/g,"y").replace(/ñ/g,"ny").replace(/j/g,"h").replace(/v/g,"b");
+ if (lang === "German") return text.toLowerCase().replace(/sch/g,"sh").replace(/ tsch/g," ch").replace(/w/g,"v").replace(/z/g,"ts").replace(/ü/g,"ue").replace(/ö/g,"oe").replace(/ä/g,"ae").replace(/ß/g,"ss");
+ if (lang === "Japanese") {
+   const kana = {"あ":"a","い":"i","う":"u","え":"e","お":"o","か":"ka","き":"ki","く":"ku","け":"ke","こ":"ko","さ":"sa","し":"shi","す":"su","せ":"se","そ":"so","た":"ta","ち":"chi","つ":"tsu","て":"te","と":"to","な":"na","に":"ni","ぬ":"nu","ね":"ne","の":"no","は":"ha","ひ":"hi","ふ":"fu","へ":"he","ほ":"ho","ま":"ma","み":"mi","む":"mu","め":"me","も":"mo","や":"ya","ゆ":"yu","よ":"yo","ら":"ra","り":"ri","る":"ru","れ":"re","ろ":"ro","わ":"wa","を":"o","ん":"n","が":"ga","ぎ":"gi","ぐ":"gu","げ":"ge","ご":"go","ざ":"za","じ":"ji","ず":"zu","ぜ":"ze","ぞ":"zo","だ":"da","ぢ":"ji","づ":"zu","で":"de","ど":"do","ば":"ba","び":"bi","ぶ":"bu","べ":"be","ぼ":"bo","ぱ":"pa","ぴ":"pi","ぷ":"pu","ぺ":"pe","ぽ":"po","ー":"-","、":",","。":"."};
+   return [...text].map(ch=>kana[ch] || ch).join("");
+ }
+ return text;
+}
+function showTranslationCard(english, translated, sourceLabel="ONLINE TRANSLATION"){
+ const grid = $("#word-grid");
+ const pronunciation = makePronunciation(translated, language);
+ grid.innerHTML = `<article class="translation-result"><span class="category-tag">${sourceLabel} · ${language.toUpperCase()}</span><h3>${escapeHTML(translated)}</h3><p class="pronunciation-guide"><strong>Pronunciation (English letters):</strong> ${escapeHTML(pronunciation)} <small>(approximate)</small></p><p><strong>English:</strong> ${escapeHTML(english)}</p><button class="listen-translation">🔊 Listen to translation</button></article>`;
+ grid.querySelector(".listen-translation").onclick=()=>speak(translated);
+}
+async function searchTranslations(){
+ const query = $("#word-search").value.trim();
+ const grid = $("#word-grid");
+ const requestId = ++translationRequestId;
+ if (!query) { renderWords(); return; }
+ const normalized = query.toLocaleLowerCase();
+ const phraseMatch = phraseBank[language].find(([english, translated]) => english.toLocaleLowerCase() === normalized || translated.toLocaleLowerCase() === normalized);
+ if (phraseMatch) { showTranslationCard(phraseMatch[0], phraseMatch[1], "PHRASE TRANSLATION"); return; }
+ const vocabMatch = dictionary[language].find(item => item.word.toLocaleLowerCase() === normalized || item.meaning.toLocaleLowerCase() === normalized);
+ if (vocabMatch) { showTranslationCard(vocabMatch.meaning, vocabMatch.word, "VOCABULARY TRANSLATION"); return; }
+ grid.innerHTML = '<div class="empty-state"><b>Searching for your translation…</b><p>New words and sentences are translated online.</p></div>';
+ const langCode = {Spanish:"es",French:"fr",German:"de",Japanese:"ja"}[language];
+ try {
+   const url = `https://api.mymemory.translated.net/get?q=${encodeURIComponent(query)}&langpair=en|${langCode}`;
+   const response = await fetch(url);
+   if (!response.ok) throw new Error("Translation service unavailable");
+   const data = await response.json();
+   const translated = data?.responseData?.translatedText;
+   if (requestId !== translationRequestId) return;
+   if (!translated || data.responseStatus !== 200 || translated.toLowerCase() === query.toLowerCase()) throw new Error("No translation found");
+   showTranslationCard(query, translated, "ONLINE TRANSLATION");
+ } catch (error) {
+   if (requestId !== translationRequestId) return;
+   grid.innerHTML = '<div class="empty-state"><b>Translation not available right now.</b><p>Check your internet connection or try another word or sentence. Saved vocabulary still works offline.</p></div>';
+ }
 }
 function startVoiceSearch(){
  const Recognition = window.SpeechRecognition || window.webkitSpeechRecognition;
@@ -212,7 +252,7 @@ document.querySelectorAll(".nav-item").forEach(b=>b.onclick=()=>setPage(b.datase
 document.querySelectorAll("[data-go]").forEach(b=>b.onclick=()=>setPage(b.dataset.go));
 $("#language-select").onchange=e=>{language=e.target.value;dailyMode=false;$("#daily-banner").classList.add("hidden");renderWords();setPage(document.querySelector(".nav-item.active").dataset.page);showToast("Learning language changed to "+language);};
 $("#category-filter").onchange=()=>{dailyMode=false;$("#daily-banner").classList.add("hidden");renderWords();};
-$("#word-search").oninput=()=>{dailyMode=false;$("#daily-banner").classList.add("hidden");searchTranslations();};
+$("#word-search").oninput=()=>{dailyMode=false;$("#daily-banner").classList.add("hidden");clearTimeout(searchTimer);searchTimer=setTimeout(searchTranslations,350);};
 $("#clear-search").onclick=()=>{$("#word-search").value="";dailyMode=false;$("#daily-banner").classList.add("hidden");renderWords();};
 $("#mic-search").onclick=startVoiceSearch;
 $("#start-lesson").onclick=openDailyLesson;

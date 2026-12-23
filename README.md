@@ -38,3 +38,6 @@ A responsive beginner-friendly language learning website built with HTML, CSS an
 - Microphone search depends on browser support and permission. Use HTTPS (GitHub Pages provides HTTPS) and try Chrome if it is unavailable.
 - Pronunciation depends on the speech voices installed in the browser/device.
 - Progress is stored in the current browser only; it is not synced between devices.
+
+## Search any word or sentence
+The Vocabulary search now tries the built-in phrase/vocabulary bank first, then uses the MyMemory translation service for new English words and sentences. An approximate pronunciation guide is shown in English letters with a speaker button. Online translation requires an internet connection; saved vocabulary remains available offline. Pronunciation spellings are learner-friendly approximations and may not represent every accent perfectly.
