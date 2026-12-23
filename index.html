@@ -1,111 +1,80 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
-  <title>LingoBloom - Language Learning</title>
+  <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#5b5ce2">
+  <title>LingoBloom | Language Learning</title>
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
-  <div class="container">
-    <header>
-      <h1>🌸 LingoBloom</h1>
-      <p>Learn a new language every day!</p>
-    </header>
-
-    <section class="settings">
-      <div>
-        <label>My language</label>
-        <select id="nativeLanguage">
-          <option value="Gujarati">Gujarati</option>
-          <option value="Hindi">Hindi</option>
-          <option value="English">English</option>
-          <option value="Spanish">Spanish</option>
-          <option value="French">French</option>
-          <option value="German">German</option>
-          <option value="Japanese">Japanese</option>
-        </select>
+  <div class="app-shell">
+    <aside class="sidebar">
+      <a class="brand" href="#"><span class="brand-mark">✿</span><span>LingoBloom</span></a>
+      <p class="side-label">LEARN</p>
+      <button class="nav-item active" data-page="home">⌂ <span>Dashboard</span></button>
+      <button class="nav-item" data-page="vocabulary">▤ <span>Vocabulary</span></button>
+      <button class="nav-item" data-page="grammar">✎ <span>Grammar</span></button>
+      <button class="nav-item" data-page="quiz">◎ <span>Quick Quiz</span></button>
+      <div class="side-bottom">
+        <div class="mini-card"><div class="mini-icon">🔥</div><b id="side-streak">1 day streak</b><small>Keep your learning habit alive!</small></div>
+        <div class="profile"><div class="avatar">L</div><div><b>Language Learner</b><small>Beginner level</small></div></div>
       </div>
-      <div>
-        <label>I want to learn</label>
-        <select id="learnLanguage">
-          <option value="English">English</option>
-          <option value="Gujarati">Gujarati</option>
-          <option value="Hindi">Hindi</option>
-          <option value="Spanish">Spanish</option>
-          <option value="French">French</option>
-          <option value="German">German</option>
-          <option value="Japanese">Japanese</option>
-        </select>
-      </div>
-    </section>
+    </aside>
 
-    <nav>
-      <button onclick="showPage('home')">Home</button>
-      <button onclick="showPage('vocabulary')">Vocabulary</button>
-      <button onclick="showPage('grammar')">Grammar</button>
-      <button onclick="showPage('quiz')">Quiz</button>
-    </nav>
+    <main class="main">
+      <header class="topbar">
+        <div><span class="eyebrow">YOUR PERSONAL LANGUAGE SPACE</span><h1 id="page-title">Good day! <span>Ready to grow?</span></h1></div>
+        <div class="language-picker"><label for="language-select">I'm learning</label><select id="language-select"><option value="Spanish">🇪🇸 Spanish</option><option value="French">🇫🇷 French</option><option value="German">🇩🇪 German</option><option value="Japanese">🇯🇵 Japanese</option></select></div>
+      </header>
 
-    <main>
-      <section id="home" class="page">
-        <h2>Welcome to your learning space!</h2>
-        <p>Choose your languages above and start learning useful words.</p>
-        <div class="home-box">
-          <h3>📚 Daily learning</h3>
-          <p>Learn words, listen to pronunciation and test your knowledge.</p>
-          <button class="main-button" onclick="showPage('vocabulary')">Start Learning</button>
+      <section id="home-page" class="page">
+        <div class="hero">
+          <div class="hero-copy"><span class="pill light">✦ DAILY LEARNING</span><h2>A little practice<br>goes a <em>long way.</em></h2><p>Build your confidence one word, one phrase, and one day at a time.</p><button class="primary-btn" id="start-lesson">Start today's lesson <span>→</span></button></div>
+          <div class="hero-art"><div class="sun"></div><div class="book book-one">Hola!</div><div class="book book-two">Bonjour</div><div class="sparkle">✦</div><div class="plant">✿</div></div>
         </div>
-        <div class="stats">
-          <div><h2 id="learnedCount">0</h2><p>Words learned</p></div>
-          <div><h2 id="scoreCount">0</h2><p>Correct quiz answers</p></div>
+        <div class="stats-grid">
+          <article class="stat-card"><div class="stat-icon purple">▣</div><div><small>Words learned</small><strong id="words-stat">0</strong><span>Keep adding to your collection</span></div></article>
+          <article class="stat-card"><div class="stat-icon orange">🔥</div><div><small>Day streak</small><strong id="streak-stat">1</strong><span>Consistency is the key</span></div></article>
+          <article class="stat-card"><div class="stat-icon green">◎</div><div><small>Quiz accuracy</small><strong id="accuracy-stat">0%</strong><span>Based on your quiz attempts</span></div></article>
+        </div>
+        <div class="section-heading"><div><span class="eyebrow">PICK UP WHERE YOU LEFT OFF</span><h3>Continue learning</h3></div><button class="text-btn" data-go="vocabulary">View all →</button></div>
+        <div class="learning-grid">
+          <article class="learning-card vocab-card"><div class="card-top"><span class="category-tag">VOCABULARY</span><span class="card-emoji">💬</span></div><h4>Everyday essentials</h4><p>Useful words for everyday conversations.</p><div class="progress-track"><span style="width:35%"></span></div><div class="card-foot"><small>Beginner · 10 words</small><button data-go="vocabulary">Explore →</button></div></article>
+          <article class="learning-card grammar-card"><div class="card-top"><span class="category-tag">GRAMMAR</span><span class="card-emoji">📝</span></div><h4>Simple sentences</h4><p>Learn how to put words together naturally.</p><div class="progress-track"><span style="width:20%"></span></div><div class="card-foot"><small>Beginner · 5 min</small><button data-go="grammar">Explore →</button></div></article>
+          <article class="learning-card quiz-card"><div class="card-top"><span class="category-tag">PRACTICE</span><span class="card-emoji">🎯</span></div><h4>Test your knowledge</h4><p>A quick quiz to check what you remember.</p><div class="progress-track"><span style="width:0%"></span></div><div class="card-foot"><small>5 questions · Quick</small><button data-go="quiz">Take quiz →</button></div></article>
         </div>
       </section>
 
-      <section id="vocabulary" class="page hidden">
-        <h2>📖 Vocabulary</h2>
-        <p>Choose a category and learn new words.</p>
-        <label>Category</label>
-        <select id="category">
-          <option value="All">All categories</option>
-          <option value="Greetings">Greetings</option>
-          <option value="Food">Food</option>
-          <option value="Travel">Travel</option>
-          <option value="Basics">Basics</option>
-        </select>
-        <div id="wordList" class="word-list"></div>
+      <section id="vocabulary-page" class="page hidden">
+        <div class="section-heading"><div><span class="eyebrow">BUILD YOUR WORD BANK</span><h3>Vocabulary & translation</h3><p class="muted">Search a word or phrase, speak into your microphone, or listen to pronunciation.</p></div><div class="filter-wrap"><select id="category-filter"><option value="All">All categories</option><option value="Greetings">Greetings</option><option value="Travel">Travel</option><option value="Food">Food</option><option value="Basics">Basics</option></select></div></div>
+        <div class="search-panel">
+          <div class="search-row"><input id="word-search" type="search" placeholder="Search English or translated word / phrase..." aria-label="Search translations"><button id="mic-search" class="mic-btn" type="button" title="Speak to search" aria-label="Speak to search">🎙️</button><button id="clear-search" class="clear-btn" type="button">Clear</button></div>
+          <p id="search-help" class="search-help">Try: “How are you?”, “Thank you”, “water”, or a word in your selected language.</p>
+        </div>
+        <div id="daily-banner" class="daily-banner hidden"><b>🌱 Today's learning set</b><span>Fresh words selected for today. Come back tomorrow for a new set.</span></div>
+        <div id="word-grid" class="word-grid"></div>
       </section>
 
-      <section id="grammar" class="page hidden">
-        <h2>✏️ Basic Grammar</h2>
-        <div class="lesson">
-          <h3>1. Simple sentence</h3>
-          <p>A simple sentence has a subject and a verb. It tells us something.</p>
-          <b>Example in English:</b>
-          <p>I eat an apple.</p>
-        </div>
-        <div class="lesson">
-          <h3>2. Asking a question</h3>
-          <p>Use question words to ask for information.</p>
-          <b>Examples:</b>
-          <p>What is your name?</p>
-          <p>Where are you going?</p>
-        </div>
-        <div class="lesson">
-          <h3>3. Polite words</h3>
-          <p>Please, Thank you, Sorry and Excuse me are polite expressions.</p>
+      <section id="grammar-page" class="page hidden">
+        <div class="section-heading"><div><span class="eyebrow">LEARN THE BUILDING BLOCKS</span><h3>Grammar corner</h3><p class="muted">Simple patterns to help you create your own sentences.</p></div></div>
+        <div class="grammar-list">
+          <article class="grammar-detail"><span class="grammar-number">01</span><div><span class="category-tag">SENTENCE BASICS</span><h4>Subject + Verb + Object</h4><p>Many simple sentences follow this order. Start with who does the action, add the action, then the object.</p><div class="example"><b>Example</b><span id="grammar-example">Yo como una manzana.</span><small>I eat an apple.</small></div></div></article>
+          <article class="grammar-detail"><span class="grammar-number">02</span><div><span class="category-tag">POLITE EXPRESSIONS</span><h4>Using “please” and “thank you”</h4><p>Polite words make everyday conversations friendlier. Add the word for “please” when making a request.</p><div class="example"><b>Example</b><span id="please-example">Por favor, agua.</span><small>Water, please.</small></div></div></article>
+          <article class="grammar-detail"><span class="grammar-number">03</span><div><span class="category-tag">QUESTIONS</span><h4>Ask a simple question</h4><p>Learn common question words such as what, where, when, and how. Practice them in short sentences.</p><div class="example"><b>Example</b><span id="question-example">¿Cómo estás?</span><small>How are you?</small></div></div></article>
         </div>
       </section>
 
-      <section id="quiz" class="page hidden">
-        <h2>🧠 Practice Quiz</h2>
-        <p>Choose the correct meaning of the word.</p>
-        <div id="quizBox">
-          <button class="main-button" onclick="startQuiz()">Start Quiz</button>
+      <section id="quiz-page" class="page hidden">
+        <div class="quiz-panel">
+          <div class="quiz-heading"><span class="eyebrow">A QUICK KNOWLEDGE CHECK</span><h3>Ready for a mini quiz?</h3><p class="muted">Choose the correct meaning. You'll get your score at the end.</p></div>
+          <div id="quiz-content"><div class="quiz-start-icon">✦</div><h4>5 questions. 2 minutes. You got this!</h4><p>Test your memory and see how much you've learned.</p><button class="primary-btn" id="begin-quiz">Start quiz →</button></div>
         </div>
       </section>
+      <footer>Made with <span>♥</span> for curious minds · LingoBloom</footer>
     </main>
-    <footer>Made with ❤️ | LingoBloom Language Learning App</footer>
   </div>
+  <div id="toast" class="toast"></div>
   <script src="script.js"></script>
 </body>
 </html>
